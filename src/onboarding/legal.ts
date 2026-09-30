@@ -90,12 +90,12 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
   {
     heading: "processors",
     body: [
-      "Messages are delivered through an iMessage API provider (Linq). Data is stored on Supabase. When automated judging is on, proof is evaluated by a model provider (OpenAI or Anthropic). The site is hosted on Vercel. Each processes data only to provide the service.",
+      "Messages are delivered through an iMessage API provider (Linq). Data is stored on Supabase. When automated judging is on, proof is evaluated by a model provider (OpenAI or Anthropic). The site is hosted on Vercel, and visits to the public pages are counted with PostHog. Each processes data only to provide the service.",
     ],
   },
   {
     heading: "cookies",
-    body: ["The website sets only the cookies needed to keep you signed in. No advertising or analytics cookies."],
+    body: ["The website sets only the cookies needed to keep you signed in. PostHog keeps an anonymous visitor id in your browser's local storage to count visits to the public pages; it never sees your group chats, bets, or signing pages. No advertising cookies."],
   },
   {
     heading: "your choices",
