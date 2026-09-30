@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import posthog from "posthog-js";
 
 const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY;
 // Signed-in app and signing links carry chat ids and bets: never tracked
@@ -29,17 +28,25 @@ const UI_HOST =
  */
 export function PostHogAnalytics() {
   useEffect(() => {
-    if (!KEY || posthog.__loaded) return;
-    posthog.init(KEY, {
-      api_host: "/ingest",
-      ui_host: UI_HOST,
-      capture_pageview: "history_change",
-      capture_pageleave: true,
-      person_profiles: "identified_only",
-      persistence: "localStorage",
-      disable_session_recording: true,
-      before_send: (event) => (event && !isPrivate(event.properties?.$current_url) ? event : null),
+    if (!KEY) return;
+    let cancelled = false;
+    // its own chunk, fetched after the page is up: never weighs on first paint
+    import("posthog-js").then(({ default: posthog }) => {
+      if (cancelled || posthog.__loaded) return;
+      posthog.init(KEY, {
+        api_host: "/ingest",
+        ui_host: UI_HOST,
+        capture_pageview: "history_change",
+        capture_pageleave: true,
+        person_profiles: "identified_only",
+        persistence: "localStorage",
+        disable_session_recording: true,
+        before_send: (event) => (event && !isPrivate(event.properties?.$current_url) ? event : null),
+      });
     });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return null;
